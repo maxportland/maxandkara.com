@@ -20,8 +20,8 @@ export const cards: Card[] = [
       greeting: 'Merry Christmas',
       subtitle: '& a Happy New Year',
       photo: {
-        alt: 'Max and Kara',
-        caption: 'Placeholder — our cover photo goes here',
+        src: '/cards/christmas-2026/cover.webp',
+        alt: 'Max and Kara with two babies on a bench, all in matching red Santa pajamas, in front of Christmas lights and candy canes',
       },
     },
     letter: {

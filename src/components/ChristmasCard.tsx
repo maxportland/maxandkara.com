@@ -16,8 +16,8 @@ export default function ChristmasCard({ card }: { card: Card }) {
   return (
     <article className="mx-auto w-full max-w-3xl space-y-10 px-4 pb-24 sm:space-y-14">
       {/* Cover */}
-      <section className="rise-in overflow-hidden rounded-lg bg-paper shadow-2xl ring-1 ring-black/5">
-        <div className="aspect-[4/3] sm:aspect-[16/10]">
+      <section className="rise-in mx-auto max-w-xl overflow-hidden rounded-lg bg-paper shadow-2xl ring-1 ring-black/5">
+        <div className="aspect-[3/4]">
           <Photo photo={cover.photo} />
         </div>
         <div className="px-6 py-10 text-center sm:py-14">
