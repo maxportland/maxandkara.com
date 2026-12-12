@@ -86,7 +86,9 @@ Colors and fonts are defined in the `@theme` block in `src/index.css`.
 
 ## Deploying
 
-`npm run build` produces a static site in `dist/` that can be hosted anywhere.
+Hosted on Vercel (project `maxandkara-com`, team Ruckus Workshop) at https://maxandkara.com.
+The project is connected to this GitHub repo: every push to `main` deploys to production and
+pushes to other branches get preview URLs.
 
-The site uses client-side routing, so the host must serve `index.html` for any path it
-doesn't recognize — otherwise a direct link like `/cards/christmas-2026` will 404.
+The site uses client-side routing, so `vercel.json` rewrites every path to `index.html` —
+that's what makes direct links like `/cards/christmas-2026` work.
