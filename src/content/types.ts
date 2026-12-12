@@ -1,0 +1,41 @@
+export type CardTheme = 'christmas'
+
+export interface CardPhoto {
+  /** Path under /public, e.g. "/cards/christmas-2026/cover.jpg". Leave undefined to show a placeholder. */
+  src?: string
+  alt: string
+  caption?: string
+}
+
+export interface CardHighlight {
+  title: string
+  text: string
+}
+
+export interface Card {
+  /** Used in the URL: /cards/<slug> */
+  slug: string
+  theme: CardTheme
+  year: number
+  /** Shown on the home page list. */
+  title: string
+  teaser: string
+  /** Written on the envelope before it's opened. */
+  envelope: {
+    to: string
+    from: string
+  }
+  cover: {
+    greeting: string
+    subtitle: string
+    photo: CardPhoto
+  }
+  letter: {
+    salutation: string
+    paragraphs: string[]
+    signoff: string
+    signatures: string[]
+  }
+  highlights: CardHighlight[]
+  gallery: CardPhoto[]
+}

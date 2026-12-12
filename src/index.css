@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  --color-cream: #f6efe3;
+  --color-paper: #fbf7f0;
+  --color-ink: #2a2421;
+  --color-berry: #7a1f2b;
+  --color-berry-dark: #5a1520;
+  --color-pine: #1f3d34;
+  --color-pine-dark: #142a23;
+  --color-gold: #c9a45c;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-pine-dark);
+  }
+  body {
+    @apply font-sans text-ink antialiased;
+  }
+}
+
+/* Snowfall */
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -10vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), 110vh, 0);
+  }
+}
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: white;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Envelope */
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+  backface-visibility: hidden;
+}
+.envelope.is-open .envelope-flap {
+  transform: rotateX(180deg);
+}
+.envelope-letter {
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1) 450ms;
+}
+.envelope.is-open .envelope-letter {
+  transform: translateY(-45%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+  .envelope-flap,
+  .envelope-letter {
+    transition: none;
+  }
+  .rise-in {
+    animation: none;
+  }
+}

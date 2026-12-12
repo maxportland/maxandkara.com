@@ -1,0 +1,92 @@
+# maxandkara.com
+
+A small website where Max & Kara share virtual cards — starting with our annual Christmas card.
+
+Built with [Vite](https://vite.dev), [React](https://react.dev), [TypeScript](https://www.typescriptlang.org)
+and [Tailwind CSS](https://tailwindcss.com).
+
+## Getting started
+
+Requires Node.js 22 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `npm run dev`     | Start the dev server with live reload               |
+| `npm run build`   | Type-check and build the production site to `dist/` |
+| `npm run preview` | Serve the production build locally                  |
+| `npm run lint`    | Lint the code with oxlint                           |
+
+## Pages
+
+| URL                       | Page                                                     |
+| ------------------------- | -------------------------------------------------------- |
+| `/`                       | Home — a list of every card                              |
+| `/cards/<slug>`           | A card: opens on a sealed envelope, tap the seal to open |
+| `/cards/<slug>?open`      | The same card, skipping the envelope animation           |
+
+## Editing a card
+
+All card content lives in **`src/content/cards.ts`**. Each card has:
+
+- **`envelope`** — the "To" line written on the envelope
+- **`cover`** — greeting, subtitle and the main cover photo
+- **`letter`** — salutation, paragraphs, sign-off and signatures
+- **`highlights`** — short "This year" tiles (any number; remove them all to hide the section)
+- **`gallery`** — Polaroid-style photos with captions (remove them all to hide the section)
+
+The shape of a card is defined in `src/content/types.ts`.
+
+### Adding photos
+
+1. Put the image in `public/cards/<slug>/`, e.g. `public/cards/christmas-2026/cover.jpg`.
+2. Set the photo's `src` to the path without `public`, e.g. `src: '/cards/christmas-2026/cover.jpg'`.
+3. Give it a short `alt` description for screen readers.
+
+A photo with no `src` shows a placeholder frame. Resize large photos before adding them
+(around 2000px on the long edge is plenty).
+
+### Adding a new card
+
+Add a new entry to the top of the `cards` array (newest first) with a unique `slug`.
+It appears on the home page and at `/cards/<slug>`.
+
+Cards currently use the `christmas` theme (`src/components/ChristmasCard.tsx`). A card for a
+different occasion needs a new theme added to `CardTheme` and a matching component.
+
+## Project structure
+
+```
+public/
+  cards/<slug>/          Photos for each card
+src/
+  content/
+    cards.ts             All card content  ← edit this
+    types.ts             Card data types
+  components/
+    ChristmasCard.tsx    The opened Christmas card layout
+    Envelope.tsx         Sealed envelope with opening animation
+    Photo.tsx            Photo, or a placeholder when no src is set
+    Snowfall.tsx         Falling snow background
+    SiteHeader.tsx       Header shown on every page
+  pages/
+    Home.tsx             Card list
+    CardPage.tsx         A single card (envelope → card)
+    NotFound.tsx         404 page
+  index.css              Tailwind setup, theme colors/fonts, animations
+```
+
+Colors and fonts are defined in the `@theme` block in `src/index.css`.
+
+## Deploying
+
+`npm run build` produces a static site in `dist/` that can be hosted anywhere.
+
+The site uses client-side routing, so the host must serve `index.html` for any path it
+doesn't recognize — otherwise a direct link like `/cards/christmas-2026` will 404.
