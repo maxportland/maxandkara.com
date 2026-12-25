@@ -6,6 +6,11 @@
       "source": "/analytics",
       "destination": "https://vercel.com/ruckus-workshop/maxandkara-com/analytics",
       "permanent": false
+    },
+    {
+      "source": "/analytics/",
+      "destination": "https://vercel.com/ruckus-workshop/maxandkara-com/analytics",
+      "permanent": false
     }
   ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
