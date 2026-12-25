@@ -20,6 +20,8 @@ export interface Card {
   /** Shown on the home page list. */
   title: string
   teaser: string
+  /** Name shown top-left in the header on this card's page. Defaults to "Max & Kara". */
+  headerTitle?: string
   /** Written on the envelope before it's opened. */
   envelope: {
     to: string

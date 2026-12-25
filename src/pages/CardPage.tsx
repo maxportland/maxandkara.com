@@ -37,7 +37,7 @@ export default function CardPage() {
   return (
     <div className="relative min-h-svh bg-[radial-gradient(ellipse_at_top,_#2b5246_0%,_#142a23_60%)]">
       <Snowfall />
-      <SiteHeader />
+      <SiteHeader title={card.headerTitle} />
       <main className="relative">
         {revealed ? (
           <ChristmasCard card={card} />

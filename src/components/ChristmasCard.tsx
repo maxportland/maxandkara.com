@@ -10,21 +10,60 @@ function Ornament({ className = '' }: { className?: string }) {
   )
 }
 
+function Holly({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <g fill="#1f5a3d" stroke="#143d29" strokeWidth={1}>
+        <path d="M32 34c-4-6-8-9-14-10l2 4-5-1 2 4-6 1 4 4-4 2c7 2 14 1 21-4z" />
+        <path d="M32 34c-1-7 1-13 6-18l-4 1 1-5-4 2-1-6-3 5-3-3c-1 8 2 17 8 24z" />
+        <path d="M32 34c7-1 12 1 17 6l-1-4 5 0-3-3 5-3-5-1 2-4c-7-2-14 1-20 9z" />
+      </g>
+      <g fill="#b3202f">
+        <circle cx="30" cy="36" r="4.5" />
+        <circle cx="37" cy="34" r="4.5" />
+        <circle cx="34" cy="41" r="4.5" />
+      </g>
+      <g fill="#fff" opacity={0.55}>
+        <circle cx="28.5" cy="34.5" r="1.2" />
+        <circle cx="35.5" cy="32.5" r="1.2" />
+        <circle cx="32.5" cy="39.5" r="1.2" />
+      </g>
+    </svg>
+  )
+}
+
+/** Year + greeting in a holly-trimmed, double-gold-ruled frame, laid over the cover photo. */
+function CoverTitle({ year, greeting, subtitle }: { year: number; greeting: string; subtitle: string }) {
+  return (
+    <div className="relative w-[86%] rounded-[2cqw] bg-paper/92 p-[1.4cqw] shadow-[0_1.2cqw_3.5cqw_rgba(0,0,0,0.35)] ring-1 ring-gold backdrop-blur-sm">
+      <div className="rounded-[1.2cqw] border border-gold/80 px-[3cqw] pt-[4.5cqw] pb-[4cqw] text-center">
+        <p className="text-[3cqw] font-medium tracking-[0.45em] text-pine/80">{year}</p>
+        <h1 className="mt-[2cqw] font-serif text-[9.2cqw] leading-none font-semibold whitespace-nowrap text-berry">
+          {greeting}
+        </h1>
+        <p className="mt-[1.5cqw] font-script text-[7cqw] leading-tight text-pine">{subtitle}</p>
+        <Ornament className="mx-auto mt-[2.5cqw] w-[26cqw] text-gold" />
+      </div>
+      <Holly className="absolute -top-[4.5cqw] -left-[5cqw] w-[17cqw] -rotate-12" />
+      <Holly className="absolute -right-[5cqw] -bottom-[4.5cqw] w-[17cqw] rotate-[168deg]" />
+    </div>
+  )
+}
+
 export default function ChristmasCard({ card }: { card: Card }) {
   const { cover, letter, highlights, gallery } = card
 
   return (
     <article className="mx-auto w-full max-w-3xl space-y-10 px-4 pb-24 sm:space-y-14">
-      {/* Cover */}
-      <section className="rise-in mx-auto max-w-xl overflow-hidden rounded-lg bg-paper shadow-2xl ring-1 ring-black/5">
-        <div className="aspect-[3/4]">
+      {/* Cover: photo centered at 3/4 width, Santa-sheep patterned panels either side. */}
+      <section className="rise-in xmas-pattern relative overflow-hidden rounded-lg bg-berry shadow-2xl ring-1 ring-black/5">
+        <div aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_rgba(0,0,0,0.45)]" />
+        {/* The photo is the container: cqw sizes in the title frame are % of the photo's width. */}
+        <div className="@container relative mx-auto aspect-[3/4] w-3/4 shadow-[0_0_0_2px_var(--color-gold),0_0_0_6px_var(--color-berry-dark),0_0_0_7px_var(--color-gold),0_0_30px_8px_rgba(0,0,0,0.5)]">
           <Photo photo={cover.photo} />
-        </div>
-        <div className="px-6 py-10 text-center sm:py-14">
-          <p className="text-xs tracking-[0.35em] text-pine/70 uppercase">{card.year}</p>
-          <h1 className="mt-3 font-serif text-5xl font-semibold text-berry sm:text-7xl">{cover.greeting}</h1>
-          <p className="mt-2 font-script text-3xl text-pine sm:text-4xl">{cover.subtitle}</p>
-          <Ornament className="mx-auto mt-8 w-32 text-gold" />
+          <div className="absolute inset-x-0 top-[4.5cqw] flex justify-center">
+            <CoverTitle year={card.year} greeting={cover.greeting} subtitle={cover.subtitle} />
+          </div>
         </div>
       </section>
 
@@ -62,11 +101,12 @@ export default function ChristmasCard({ card }: { card: Card }) {
       {/* Gallery */}
       {gallery.length > 0 && (
         <section className="rise-in" style={{ animationDelay: '450ms' }}>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {/* Centered wrapping rows: 2 per row on phones, 3 per row from sm up; a short last row stays centered. */}
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {gallery.map((photo, i) => (
               <figure
                 key={i}
-                className={`bg-paper p-3 pb-4 shadow-xl ${i % 2 === 0 ? 'sm:-rotate-2' : 'sm:rotate-2'}`}
+                className={`w-[calc(50%-0.5rem)] bg-paper p-2 pb-3 shadow-xl sm:w-[calc((100%-3rem)/3)] sm:p-3 sm:pb-4 ${i % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
               >
                 <div className="aspect-square overflow-hidden">
                   <Photo photo={photo} />

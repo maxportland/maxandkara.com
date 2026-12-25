@@ -24,6 +24,13 @@
   }
 }
 
+/* Santa-sheep tile, used behind the cover photo (public/santa-sheep-tile.webp) */
+.xmas-pattern {
+  background-image: url('/santa-sheep-tile.webp');
+  background-size: 100px 100px;
+  background-position: center top;
+}
+
 /* Snowfall */
 @keyframes snow-fall {
   from {
@@ -36,12 +43,30 @@
 .snowflake {
   position: absolute;
   top: 0;
-  border-radius: 9999px;
-  background: white;
+  perspective: 120px;
   animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
+}
+
+/* Crystals tumble around a per-flake random axis (--ax/--ay/--az) as they fall */
+@keyframes snow-tumble {
+  from {
+    transform: rotate3d(var(--ax), var(--ay), var(--az), 0deg);
+  }
+  to {
+    transform: rotate3d(var(--ax), var(--ay), var(--az), 360deg);
+  }
+}
+.snowflake-tumble {
+  animation-name: snow-tumble;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+}
+.snowflake-tumble.is-sheep {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
 }
 
 /* Envelope */
