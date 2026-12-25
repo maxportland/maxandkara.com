@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Card } from '../content/types.ts'
+import FitText from './FitText.tsx'
 import Lightbox from './Lightbox.tsx'
 import Photo from './Photo.tsx'
 
@@ -120,7 +121,7 @@ export default function ChristmasCard({ card }: { card: Card }) {
                   <Photo photo={photo} lazy />
                 </span>
                 {photo.caption && (
-                  <span className="mt-3 block text-center font-script text-xl text-ink/80">{photo.caption}</span>
+                  <FitText text={photo.caption} max={20} min={14} className="mt-3 text-center font-script text-ink/80" />
                 )}
               </button>
             ))}
