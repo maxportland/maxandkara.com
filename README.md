@@ -31,6 +31,18 @@ Then open http://localhost:5173.
 | `/cards`                  | A list of every card                                     |
 | `/cards/<slug>`           | A card: opens on a sealed envelope, tap the seal to open |
 | `/cards/<slug>?open`      | The same card, skipping the envelope animation           |
+| `/analytics`              | Opens the private Vercel Web Analytics dashboard          |
+
+### Visitor analytics
+
+Open [Analytics](https://maxandkara.com/analytics) with a Vercel account that has access to the
+project. Use the Visitors tab and Country panel for unique visitor counts by country.
+The site uses the Vercel React component for page loads and client-side navigation.
+
+To see page views grouped by anonymous visitor ID and country over the past 24 hours, run
+`npm run analytics:visitors` from this linked project while signed in to the Vercel CLI.
+The query requests up to 100 groups per time bucket. Vercel rotates IDs daily, so someone
+visiting on two different days can appear twice. See [Vercel Web Analytics](https://vercel.com/docs/analytics).
 
 ## Editing a card
 
