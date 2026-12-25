@@ -86,7 +86,7 @@ export const cards: Card[] = [
         src: '/cards/christmas-2026/gallery-40.jpg',
         alt: 'Max and Kara on a sidewalk with the twins in car seats on a stroller',
         taken: '2026-07-21T13:03',
-        caption: 'Kara and I out on an adventure with the girls',
+        caption: 'Max and Kara out on an adventure with the girls',
       },
       {
         src: '/cards/christmas-2026/gallery-4.jpg',
