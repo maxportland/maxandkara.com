@@ -23,6 +23,8 @@ React Router 7 (`BrowserRouter`), linted with oxlint. Static SPA — no backend.
   A `CardPhoto` without `src` renders a placeholder (`src/components/Photo.tsx`).
 - Routes (`src/App.tsx`): `/` → `Home`, `/cards/:slug` → `CardPage`, `*` → `NotFound`.
 - `CardPage` shows `Envelope` until opened, then the themed card. `?open` skips the envelope.
+- Gallery Polaroids are buttons that open `Lightbox.tsx` (native `<dialog>`: Esc/backdrop close,
+  ←/→ keys, arrow buttons, swipe). Gallery images lazy-load; the cover does not.
 - Each card has a `theme`; only `christmas` exists (`ChristmasCard.tsx`). A new occasion means
   adding to `CardTheme` and a new component, then choosing it by theme in `CardPage`.
 

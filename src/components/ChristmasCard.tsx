@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import type { Card } from '../content/types.ts'
+import Lightbox from './Lightbox.tsx'
 import Photo from './Photo.tsx'
 
 function Ornament({ className = '' }: { className?: string }) {
@@ -52,6 +54,8 @@ function CoverTitle({ year, greeting, subtitle }: { year: number; greeting: stri
 
 export default function ChristmasCard({ card }: { card: Card }) {
   const { cover, letter, highlights, gallery } = card
+  /** Index of the gallery photo open in the lightbox, or null. */
+  const [viewing, setViewing] = useState<number | null>(null)
 
   return (
     <article className="mx-auto w-full max-w-3xl space-y-10 px-4 pb-24 sm:space-y-14">
@@ -104,21 +108,29 @@ export default function ChristmasCard({ card }: { card: Card }) {
           {/* Centered wrapping rows: 2 per row on phones, 3 per row from sm up; a short last row stays centered. */}
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {gallery.map((photo, i) => (
-              <figure
+              <button
                 key={i}
-                className={`w-[calc(50%-0.5rem)] bg-paper p-2 pb-3 shadow-xl sm:w-[calc((100%-3rem)/3)] sm:p-3 sm:pb-4 ${i % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
+                type="button"
+                onClick={() => setViewing(i)}
+                disabled={!photo.src}
+                aria-label={`View larger: ${photo.alt}`}
+                className={`w-[calc(50%-0.5rem)] cursor-zoom-in bg-paper p-2 pb-3 text-left shadow-xl transition duration-200 hover:z-10 hover:scale-[1.04] hover:rotate-0 hover:shadow-2xl focus-visible:z-10 focus-visible:rotate-0 focus-visible:ring-4 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-default disabled:hover:scale-100 sm:w-[calc((100%-3rem)/3)] sm:p-3 sm:pb-4 ${i % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
               >
-                <div className="aspect-square overflow-hidden">
+                <span className="block aspect-square overflow-hidden">
                   <Photo photo={photo} lazy />
-                </div>
+                </span>
                 {photo.caption && (
-                  <figcaption className="mt-3 text-center font-script text-xl text-ink/80">
-                    {photo.caption}
-                  </figcaption>
+                  <span className="mt-3 block text-center font-script text-xl text-ink/80">{photo.caption}</span>
                 )}
-              </figure>
+              </button>
             ))}
           </div>
+          <Lightbox
+            photos={gallery}
+            index={viewing}
+            onClose={() => setViewing(null)}
+            onNavigate={setViewing}
+          />
         </section>
       )}
     </article>

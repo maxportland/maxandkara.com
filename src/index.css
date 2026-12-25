@@ -99,7 +99,25 @@
   animation: rise-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Lightbox photo pop-in */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.lightbox-in {
+  animation: lightbox-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .lightbox-in {
+    animation: none;
+  }
   .snowflake {
     display: none;
   }
