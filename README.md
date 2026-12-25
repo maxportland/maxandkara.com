@@ -39,6 +39,12 @@ Open [Analytics](https://maxandkara.com/analytics) with a Vercel account that ha
 project. Use the Visitors tab and Country panel for unique visitor counts by country.
 The site uses the Vercel React component for page loads and client-side navigation.
 
+For a state breakdown, select **Events → VisitorState → state**. The code combines country
+and region, such as `US-FL` for Florida. Vercel estimates the region from the visitor’s network,
+so VPNs and mobile networks can affect accuracy. Each full page load with a known region
+sends one event. Use unique visitors for audience size, since refreshing also sends an event.
+The lookup skips local development and requires no separate database.
+
 To see page views grouped by anonymous visitor ID and country over the past 24 hours, run
 `npm run analytics:visitors` from this linked project while signed in to the Vercel CLI.
 The query requests up to 100 groups per time bucket. Vercel rotates IDs daily, so someone
