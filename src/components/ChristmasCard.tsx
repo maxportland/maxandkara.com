@@ -109,7 +109,7 @@ export default function ChristmasCard({ card }: { card: Card }) {
                 className={`w-[calc(50%-0.5rem)] bg-paper p-2 pb-3 shadow-xl sm:w-[calc((100%-3rem)/3)] sm:p-3 sm:pb-4 ${i % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
               >
                 <div className="aspect-square overflow-hidden">
-                  <Photo photo={photo} />
+                  <Photo photo={photo} lazy />
                 </div>
                 {photo.caption && (
                   <figcaption className="mt-3 text-center font-script text-xl text-ink/80">

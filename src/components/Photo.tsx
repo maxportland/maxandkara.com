@@ -1,9 +1,24 @@
 import type { CardPhoto } from '../content/types.ts'
 
 /** Renders a photo, or a tasteful placeholder frame when no src is set yet. */
-export default function Photo({ photo, className = '' }: { photo: CardPhoto; className?: string }) {
+interface Props {
+  photo: CardPhoto
+  className?: string
+  /** Defer loading until the photo is near the viewport (use for below-the-fold photos). */
+  lazy?: boolean
+}
+
+export default function Photo({ photo, className = '', lazy = false }: Props) {
   if (photo.src) {
-    return <img src={photo.src} alt={photo.alt} className={`h-full w-full object-cover ${className}`} />
+    return (
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading={lazy ? 'lazy' : undefined}
+        decoding="async"
+        className={`h-full w-full object-cover ${className}`}
+      />
+    )
   }
   return (
     <div
