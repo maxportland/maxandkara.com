@@ -27,7 +27,8 @@ Then open http://localhost:5173.
 
 | URL                       | Page                                                     |
 | ------------------------- | -------------------------------------------------------- |
-| `/`                       | Home — a list of every card                              |
+| `/`                       | Redirects to the newest card (`cards[0]`)                |
+| `/cards`                  | A list of every card                                     |
 | `/cards/<slug>`           | A card: opens on a sealed envelope, tap the seal to open |
 | `/cards/<slug>?open`      | The same card, skipping the envelope animation           |
 

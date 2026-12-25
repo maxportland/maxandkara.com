@@ -6,7 +6,7 @@ export default function SiteHeader({ title = 'Max & Kara' }: { title?: string })
       <Link to="/" className="font-script text-3xl text-cream hover:text-gold">
         {title}
       </Link>
-      <Link to="/" className="text-xs tracking-[0.3em] text-cream/70 uppercase hover:text-cream">
+      <Link to="/cards" className="text-xs tracking-[0.3em] text-cream/70 uppercase hover:text-cream">
         All cards
       </Link>
     </header>

@@ -21,7 +21,8 @@ React Router 7 (`BrowserRouter`), linted with oxlint. Static SPA — no backend.
   wording or photos, edit `cards.ts` — don't hardcode content in components.
 - Card photos live in `public/cards/<slug>/` and are referenced as `/cards/<slug>/<file>`.
   A `CardPhoto` without `src` renders a placeholder (`src/components/Photo.tsx`).
-- Routes (`src/App.tsx`): `/` → `Home`, `/cards/:slug` → `CardPage`, `*` → `NotFound`.
+- Routes (`src/App.tsx`): `/` redirects to the newest card (`cards[0]`), `/cards` → `Home` (card list),
+  `/cards/:slug` → `CardPage`, `*` → `NotFound`.
 - `CardPage` shows `Envelope` until opened, then the themed card. `?open` skips the envelope.
 - Gallery Polaroids are buttons that open `Lightbox.tsx` (native `<dialog>`: Esc/backdrop close,
   ←/→ keys, arrow buttons, swipe). Gallery images lazy-load; the cover does not.
