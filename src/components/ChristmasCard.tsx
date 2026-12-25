@@ -96,7 +96,14 @@ export default function ChristmasCard({ card }: { card: Card }) {
             {highlights.map((h) => (
               <div key={h.title} className="rounded-lg bg-cream/95 p-6 shadow-lg">
                 <h3 className="font-serif text-xl font-semibold text-berry">{h.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/80">{h.text}</p>
+                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink/80">
+                  {h.items.map((item, j) => (
+                    <li key={j} className="flex gap-2.5">
+                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>

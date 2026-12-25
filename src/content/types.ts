@@ -11,7 +11,8 @@ export interface CardPhoto {
 
 export interface CardHighlight {
   title: string
-  text: string
+  /** Short points, shown as a bulleted list in the tile. */
+  items: string[]
 }
 
 export interface Card {
