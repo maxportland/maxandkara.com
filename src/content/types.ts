@@ -5,6 +5,8 @@ export interface CardPhoto {
   src?: string
   alt: string
   caption?: string
+  /** When the photo was taken (ISO date/time, local), kept here because published copies are metadata-free. */
+  taken?: string
 }
 
 export interface CardHighlight {
