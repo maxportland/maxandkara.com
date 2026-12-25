@@ -92,17 +92,24 @@ export default function ChristmasCard({ card }: { card: Card }) {
         <section className="rise-in" style={{ animationDelay: '300ms' }}>
           <h2 className="text-center font-serif text-3xl text-cream">This year</h2>
           <Ornament className="mx-auto mt-3 w-28 text-gold" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {highlights.map((h) => (
-              <div key={h.title} className="rounded-lg bg-cream/95 p-6 shadow-lg">
+              <div key={h.title} className="rounded-lg bg-cream/95 px-5 py-6 shadow-lg">
                 <h3 className="font-serif text-xl font-semibold text-berry">{h.title}</h3>
-                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink/80">
-                  {h.items.map((item, j) => (
-                    <li key={j} className="flex gap-2.5">
-                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                <ul className="mt-4 space-y-4 text-sm leading-relaxed text-ink/80">
+                  {h.items.map((item, j) =>
+                    typeof item === 'string' ? (
+                      <li key={j} className="flex gap-2.5">
+                        <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rotate-45 bg-gold" />
+                        <span>{item}</span>
+                      </li>
+                    ) : (
+                      <li key={j} className="flex gap-3 md:flow-root">
+                        <img src={item.icon} alt="" className="mt-0.5 size-10 shrink-0 md:float-left md:mr-2.5" />
+                        {item.text}
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
             ))}

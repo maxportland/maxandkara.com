@@ -11,8 +11,8 @@ export interface CardPhoto {
 
 export interface CardHighlight {
   title: string
-  /** Short points, shown as a bulleted list in the tile. */
-  items: string[]
+  /** Plain text uses the default bullet. An illustrated point pairs its text with an icon path under /public. */
+  items: (string | { text: string; icon: string })[]
 }
 
 export interface Card {

@@ -41,30 +41,72 @@ export const cards: Card[] = [
       {
         title: 'Adventures',
         items: [
-          'In August, Max ran the Hood to Coast relay, and Kara brought the girls out to Seaside to meet him at the finish line.',
-          'Kara and her mom took the girls up to Union, Washington, to visit their great-aunt (Grandma’s sister) and her husband, Chris.',
-          'At just over five months old, the girls have already been out of the country: our first family vacation was a three-night cruise to the Bahamas with Kara’s sister, Amy, and her fiancé, Brent, along with Kara’s parents, Judy and Tony.',
-          'We’re spending the holidays in Florida this year and will ring in the New Year here, too.',
+          {
+            icon: '/cards/christmas-2026/icons/relay-medal.webp',
+            text: 'In August, Max ran the Hood to Coast relay, and Kara brought the girls out to Seaside to meet him at the finish line.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/union.webp',
+            text: 'Kara and her mom took the girls up to Union, Washington, to visit their great-aunt (Grandma’s sister) and her husband, Chris.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/bahamas.webp',
+            text: 'At just over five months old, the girls have already been out of the country: our first family vacation was a three-night cruise to the Bahamas with Kara’s sister, Amy, and her fiancé, Brent, along with Kara’s parents, Judy and Tony.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/florida.webp',
+            text: 'We’re spending the holidays in Florida this year and will ring in the New Year here, too.',
+          },
         ],
       },
       {
         title: 'Milestones',
         items: [
-          'We spent the first half of the year eagerly awaiting the arrival of our twins.',
-          'When they finally arrived in July, our little family doubled in size, from two to four.',
-          'The girls have started smiling, giggling and making all kinds of noises. They can roll over, grab their own feet and hold their own bottles, and they’ve eaten their first baby food.',
-          'Parker’s first two teeth poked through just before Thanksgiving, and Riley’s velvety hair is starting to come in.',
-          'In January, Kara heads back to work after six months of maternity leave, and Max begins his four-month paternity leave.',
+          {
+            icon: '/cards/christmas-2026/icons/booties.webp',
+            text: 'We spent the first half of the year eagerly awaiting the arrival of our twins.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/twins.webp',
+            text: 'When they finally arrived in July, our little family doubled in size, from two to four.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/first-food.webp',
+            text: 'The girls have started smiling, giggling and making all kinds of noises. They can roll over, grab their own feet and hold their own bottles, and they’ve eaten their first baby food.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/first-teeth.webp',
+            text: 'Parker’s first two teeth poked through just before Thanksgiving, and Riley’s velvety hair is starting to come in.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/parental-leave.webp',
+            text: 'In January, Kara heads back to work after six months of maternity leave, and Max begins his four-month paternity leave.',
+          },
         ],
       },
       {
         title: 'Little joys',
         items: [
-          'In the spring, the girls were celebrated with two baby showers: one in Michigan and one in Portland.',
-          'Both grandmas and one grandpa were at the hospital to welcome the girls.',
-          'They met their Uncle Nathan and Aunt Jennifer when they came to visit in Oregon.',
-          'In August, they met their cousins Raff and Felix, who came out for Grandma’s birthday along with Uncle Eric, Aunt Whitney, Uncle Steve and Aunt Amy.',
-          'The whole Florida crew went to see the Christmas lights at Enchant at Tropicana Field in St. Pete, Florida.',
+          {
+            icon: '/cards/christmas-2026/icons/showers.webp',
+            text: 'In the spring, the girls were celebrated with two baby showers: one in Michigan and one in Portland.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/welcome.webp',
+            text: 'Both grandmas and one grandpa were at the hospital to welcome the girls.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/oregon.webp',
+            text: 'They met their Uncle Nathan and Aunt Jennifer when they came to visit in Oregon.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/birthday.webp',
+            text: 'In August, they met their cousins Raff and Felix, who came out for Grandma’s birthday along with Uncle Eric, Aunt Whitney, Uncle Steve and Aunt Amy.',
+          },
+          {
+            icon: '/cards/christmas-2026/icons/lights.webp',
+            text: 'The whole Florida crew went to see the Christmas lights at Enchant at Tropicana Field in St. Pete, Florida.',
+          },
         ],
       },
     ],
