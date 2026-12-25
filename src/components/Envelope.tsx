@@ -42,7 +42,7 @@ export default function Envelope({ card, open, onOpen }: Props) {
           onClick={onOpen}
           disabled={open}
           aria-label="Open the card"
-          className={`absolute top-[58%] left-1/2 z-10 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gold font-serif text-lg font-semibold text-berry-dark shadow-lg ring-4 ring-gold/40 transition duration-300 hover:scale-105 focus-visible:ring-cream focus-visible:outline-none ${open ? 'pointer-events-none scale-50 opacity-0' : ''}`}
+          className={`absolute top-[58%] left-1/2 z-10 grid h-16 w-16 cursor-pointer -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gold font-serif text-lg font-semibold text-berry-dark shadow-lg ring-4 ring-gold/40 transition duration-300 hover:scale-105 focus-visible:ring-cream focus-visible:outline-none ${open ? 'pointer-events-none scale-50 opacity-0' : ''}`}
         >
           M&amp;K
         </button>
